@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليلي المغرب — أطباء، محامون ومهنيون موثوقون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: #8B6914;
+  --green-deep: #0A3D1F;
+  --green-mid: #145A32;
+  --green-bright: #1E8449;
+  --cream: #FAF6EF;
+  --cream-dark: #F0E8D8;
+  --ink: #1A1208;
+  --ink-soft: #3D2E10;
+  --muted: #8C7A5A;
+  --white: #FFFFFF;
+  --shadow-gold: 0 8px 40px rgba(201,168,76,0.18);
+  --shadow-deep: 0 20px 60px rgba(10,61,31,0.15);
+  --radius: 18px;
+  --radius-sm: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom Cursor */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: multiply;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.35s ease, opacity 0.2s;
+  opacity: 0.6;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  padding: 18px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(250,246,239,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  padding: 12px 48px;
+  box-shadow: 0 4px 30px rgba(10,61,31,0.1);
+}
+.nav-logo {
+  font-family: 'Amiri', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo .logo-dot {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: inline-block;
+}
+.nav-links {
+  display: flex; gap: 32px; list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; right: 0;
+  width: 0; height: 1.5px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--green-deep); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--green-deep);
+  color: var(--gold-light) !important;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+}
+.nav-cta:hover {
+  background: var(--gold) !important;
+  color: var(--ink) !important;
+}
+.nav-cta::after { display: none !important; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 80px;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(20,90,50,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 80%, rgba(201,168,76,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 10% 60%, rgba(10,61,31,0.07) 0%, transparent 60%);
+}
+
+/* Moroccan geometric pattern overlay */
+.hero-pattern {
+  position: absolute; inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30Z' fill='none' stroke='%230A3D1F' stroke-width='1'/%3E%3Cpath d='M30 10 L50 30 L30 50 L10 30Z' fill='none' stroke='%230A3D1F' stroke-width='0.5'/%3E%3Cpath d='M0 0 L15 15M60 0 L45 15M0 60 L15 45M60 60 L45 45' stroke='%230A3D1F' stroke-width='0.5'/%3E%3C/svg%3E");
+}
+
+.hero-ornament {
+  position: absolute;
+  top: 15%; right: 8%;
+  width: 280px; height: 280px;
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 50%;
+  animation: rotate-slow 30s linear infinite;
+}
+.hero-ornament::before {
+  content: '';
+  position: absolute; inset: 20px;
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 50%;
+}
+.hero-ornament::after {
+  content: '';
+  position: absolute; inset: 40px;
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: 50%;
+}
+.hero-ornament-2 {
+  position: absolute;
+  bottom: 20%; left: 5%;
+  width: 160px; height: 160px;
+  border: 1px solid rgba(10,61,31,0.15);
+  border-radius: 50%;
+  animation: rotate-slow 20s linear infinite reverse;
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero-content {
+  text-align: center;
+  position: relative; z-index: 2;
+  padding: 0 24px;
+  animation: hero-enter 1s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.35);
+  color: var(--gold-dim);
+  padding: 6px 20px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 28px;
+  animation: hero-enter 1s 0.1s cubic-bezier(0.16,1,0.3,1) both;
+}
+.hero-badge span { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+.hero h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 1.25;
+  color: var(--green-deep);
+  margin-bottom: 12px;
+  animation: hero-enter 1s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+}
+.hero h1 .gold-word {
+  color: var(--gold);
+  display: inline-block;
+  position: relative;
+}
+.hero h1 .gold-word::after {
+  content: '';
+  position: absolute; bottom: -4px; right: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(to left, var(--gold), transparent);
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto 40px;
+  line-height: 1.8;
+  font-weight: 300;
+  animation: hero-enter 1s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ===== SEARCH BOX ===== */
+.search-box {
+  background: var(--white);
+  border-radius: 24px;
+  box-shadow: var(--shadow-gold), 0 2px 0 rgba(201,168,76,0.3);
+  padding: 8px 8px 8px 16px;
+  display: flex; align-items: center; gap: 12px;
+  max-width: 640px; width: 100%;
+  margin: 0 auto;
+  border: 1px solid rgba(201,168,76,0.2);
+  animation: hero-enter 1s 0.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.search-box input {
+  flex: 1;
+  border: none; outline: none;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1rem;
+  color: var(--ink);
+  background: transparent;
+  padding: 10px 4px;
+}
+.search-box input::placeholder { color: var(--muted); }
+
+.search-icon {
+  color: var(--muted);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.search-divider {
+  width: 1px; height: 28px;
+  background: rgba(201,168,76,0.3);
+  flex-shrink: 0;
+}
+
+.search-select {
+  border: none; outline: none;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  background: transparent;
+  padding: 10px 8px;
+  cursor: pointer;
+  min-width: 130px;
+}
+
+.search-btn {
+  background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+  color: var(--gold-light);
+  border: none;
+  padding: 14px 28px;
+  border-radius: 18px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.search-btn:hover {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+  color: var(--ink);
+  transform: scale(1.03);
+  box-shadow: 0 6px 20px rgba(201,168,76,0.35);
+}
+
+.hero-stats {
+  display: flex; gap: 40px;
+  justify-content: center;
+  margin-top: 48px;
+  animation: hero-enter 1s 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Amiri', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  display: block;
+}
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ===== SECTION BASE ===== */
+section { padding: 80px 48px; }
+.section-label {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px;
+}
+.section-label::before {
+  content: '';
+  width: 32px; height: 1.5px;
+  background: var(--gold);
+}
+.section-label span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.section-title {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--green-deep);
+  margin-bottom: 48px;
+  line-height: 1.4;
+}
+
+/* ===== SPECIALTIES ===== */
+.specialties-section {
+  background: var(--green-deep);
+  position: relative;
+  overflow: hidden;
+}
+.specialties-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40Z' fill='none' stroke='rgba(201,168,76,0.07)' stroke-width='1'/%3E%3C/svg%3E");
+}
+.specialties-section .section-label::before { background: var(--gold); }
+.specialties-section .section-label span { color: var(--gold-light); }
+.specialties-section .section-title { color: var(--cream); }
+
+.specialties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.spec-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.spec-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.spec-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.spec-card:hover::before { opacity: 1; }
+
+.spec-icon {
+  font-size: 2.2rem;
+  margin-bottom: 14px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.spec-card:hover .spec-icon { transform: scale(1.15); }
+
+.spec-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+.spec-count {
+  font-size: 0.78rem;
+  color: var(--gold-light);
+  opacity: 0.7;
+}
+
+/* ===== CITIES ===== */
+.cities-section { background: var(--cream-dark); }
+
+.cities-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.city-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+  overflow: hidden;
+}
+.city-card::after {
+  content: '';
+  position: absolute; bottom: 0; right: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(to left, var(--gold), var(--green-bright));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+.city-card:hover {
+  border-color: rgba(201,168,76,0.3);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-gold);
+}
+.city-card:hover::after { transform: scaleX(1); }
+.city-card.active {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
+}
+.city-card.active::after { transform: scaleX(1); }
+
+.city-name {
+  font-family: 'Amiri', serif;
+  font-size: 1.2rem;
+  color: var(--green-deep);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.city-pros {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.city-flag { font-size: 1.4rem; margin-bottom: 8px; }
+
+/* ===== LISTINGS ===== */
+.listings-section { background: var(--cream); }
+
+.listings-controls {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.filter-chip {
+  background: var(--white);
+  border: 1.5px solid rgba(201,168,76,0.3);
+  color: var(--ink-soft);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.filter-chip:hover, .filter-chip.active {
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+  color: var(--gold-light);
+}
+
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.pro-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 0;
+  border: 1px solid rgba(201,168,76,0.12);
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+  animation: card-in 0.6s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pro-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-deep);
+  border-color: rgba(201,168,76,0.3);
+}
+
+.pro-card-top {
+  background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.pro-card-top::before {
+  content: '';
+  position: absolute; top: -20px; left: -20px;
+  width: 120px; height: 120px;
+  background: rgba(201,168,76,0.1);
+  border-radius: 50%;
+}
+
+.pro-avatar {
+  width: 60px; height: 60px;
+  background: rgba(201,168,76,0.2);
+  border: 2px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Amiri', serif;
+  font-size: 1.4rem;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+
+.pro-name {
+  font-family: 'Amiri', serif;
+  font-size: 1.2rem;
+  color: var(--white);
+  font-weight: 700;
+  margin-bottom: 4px;
+  position: relative; z-index: 1;
+}
+.pro-spec-badge {
+  display: inline-block;
+  background: rgba(201,168,76,0.2);
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold-light);
+  padding: 3px 12px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  position: relative; z-index: 1;
+}
+
+.verified-badge {
+  position: absolute; top: 16px; left: 16px;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold-light);
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  display: flex; align-items: center; gap: 4px;
+}
+.verified-dot { width: 5px; height: 5px; background: var(--gold-light); border-radius: 50%; }
+
+.pro-card-body { padding: 20px 24px; }
+
+.pro-detail {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.pro-detail-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+.pro-card-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(201,168,76,0.1);
+  display: flex; gap: 10px;
+}
+
+.btn-call {
+  flex: 1;
+  background: var(--cream);
+  border: 1.5px solid rgba(10,61,31,0.15);
+  color: var(--green-deep);
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.25s ease;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-call:hover {
+  background: var(--green-deep);
+  color: var(--cream);
+  border-color: var(--green-deep);
+}
+
+.btn-whatsapp {
+  flex: 1;
+  background: #25D366;
+  border: none;
+  color: white;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.25s ease;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-whatsapp:hover { background: #128C7E; transform: scale(1.02); }
+
+.license-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(201,168,76,0.08);
+  color: var(--gold-dim);
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  margin-top: 8px;
+}
+
+/* ===== REGISTER SECTION ===== */
+.register-section {
+  background: linear-gradient(135deg, var(--green-deep) 0%, #1A5C35 100%);
+  position: relative;
+  overflow: hidden;
+}
+.register-section::before {
+  content: '';
+  position: absolute; top: -100px; left: -100px;
+  width: 400px; height: 400px;
+  background: rgba(201,168,76,0.05);
+  border-radius: 50%;
+}
+.register-section::after {
+  content: '';
+  position: absolute; bottom: -80px; right: -80px;
+  width: 300px; height: 300px;
+  background: rgba(201,168,76,0.05);
+  border-radius: 50%;
+}
+.register-section .section-label span { color: var(--gold-light); }
+.register-section .section-label::before { background: var(--gold); }
+.register-section .section-title { color: var(--cream); }
+
+.register-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  align-items: start;
+  position: relative; z-index: 1;
+}
+
+.register-info p {
+  color: rgba(250,246,239,0.7);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.perks-list { list-style: none; }
+.perks-list li {
+  display: flex; align-items: center; gap: 12px;
+  color: rgba(250,246,239,0.85);
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+.perk-icon {
+  width: 32px; height: 32px;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.register-form-wrap {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(201,168,76,0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  padding: 36px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.07);
+  border: 1.5px solid rgba(201,168,76,0.2);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.95rem;
+  color: var(--cream);
+  outline: none;
+  transition: border-color 0.25s, background 0.25s;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(250,246,239,0.35); }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.1);
+}
+.form-group select option { background: var(--green-deep); color: var(--cream); }
+.form-group textarea { resize: vertical; min-height: 90px; }
+
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+  color: var(--ink);
+  border: none;
+  padding: 15px;
+  border-radius: var(--radius-sm);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 4px;
+}
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(201,168,76,0.4);
+  filter: brightness(1.1);
+}
+
+.form-note {
+  text-align: center;
+  color: rgba(250,246,239,0.45);
+  font-size: 0.78rem;
+  margin-top: 14px;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--ink);
+  color: rgba(250,246,239,0.6);
+  padding: 48px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+.footer-brand .nav-logo { color: var(--cream); margin-bottom: 14px; display: flex; }
+.footer-brand p { font-size: 0.9rem; line-height: 1.7; max-width: 280px; }
+.footer-col h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul a {
+  color: rgba(250,246,239,0.55);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+.footer-col ul a:hover { color: var(--gold-light); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.82rem;
+}
+.footer-bottom span { color: var(--gold); }
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
+.empty-state .empty-icon { font-size: 3rem; margin-bottom: 16px; }
+.empty-state p { font-size: 1rem; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: var(--green-deep);
+  color: var(--gold-light);
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  z-index: 9000;
+  border: 1px solid rgba(201,168,76,0.3);
+  transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream-dark); }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.4); border-radius: 3px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  section { padding: 60px 20px; }
+  .cities-grid { grid-template-columns: repeat(2, 1fr); }
+  .register-grid { grid-template-columns: 1fr; gap: 40px; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+  .hero-ornament, .hero-ornament-2 { display: none; }
+}
+@media (max-width: 600px) {
+  .search-box { flex-direction: column; padding: 12px; border-radius: 16px; }
+  .search-divider { display: none; }
+  .search-select, .search-btn { width: 100%; }
+  .hero-stats { gap: 24px; }
+  .cities-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <span class="logo-dot"></span>
+    دليلي المغرب
+  </div>
+  <ul class="nav-links">
+    <li><a href="#specialties">التخصصات</a></li>
+    <li><a href="#cities">المدن</a></li>
+    <li><a href="#listings">المهنيون</a></li>
+    <li><a href="#register" class="nav-cta">سجّل مهنيك</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-ornament-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> دليل الخدمات المهنية الأول بالمغرب</div>
+    <h1>
+      ابحث عن<br>
+      <span class="gold-word">مهني موثوق</span><br>
+      بالقرب منك
+    </h1>
+    <p class="hero-sub">
+      أطباء، أطباء أسنان، محامون، ومختلف المهنيين الموثوقين — كلهم في مكان واحد، مع التحقق من تراخيصهم
+    </p>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="ابحث عن طبيب، محامٍ، مهندس...">
+      <div class="search-divider"></div>
+      <select class="search-select" id="cityFilter">
+        <option value="">كل المدن</option>
+        <option>الدار البيضاء</option>
+        <option>الرباط</option>
+        <option>مراكش</option>
+        <option>فاس</option>
+        <option>طنجة</option>
+        <option>أغادير</option>
+        <option>مكناس</option>
+        <option>وجدة</option>
+      </select>
+      <button class="search-btn" onclick="performSearch()">بحث</button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">+500</span>
+        <span class="stat-label">مهني مسجّل</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">8</span>
+        <span class="stat-label">مدن رئيسية</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">12</span>
+        <span class="stat-label">تخصص مهني</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SPECIALTIES ===== -->
+<section class="specialties-section" id="specialties">
+  <div class="section-label"><span>التخصصات</span></div>
+  <div class="section-title">تصفّح حسب المجال المهني</div>
+  <div class="specialties-grid" id="specialtiesGrid"></div>
+</section>
+
+<!-- ===== CITIES ===== -->
+<section class="cities-section" id="cities">
+  <div class="section-label"><span>المدن</span></div>
+  <div class="section-title">اختر مدينتك</div>
+  <div class="cities-grid" id="citiesGrid"></div>
+</section>
+
+<!-- ===== LISTINGS ===== -->
+<section class="listings-section" id="listings">
+  <div class="section-label"><span>المهنيون</span></div>
+  <div class="section-title" id="listingsTitle">جميع المهنيين المسجّلين</div>
+  <div class="listings-controls" id="filtersRow"></div>
+  <div class="listings-grid" id="listingsGrid"></div>
+</section>
+
+<!-- ===== REGISTER ===== -->
+<section class="register-section" id="register">
+  <div class="register-grid">
+    <div class="register-info">
+      <div class="section-label"><span>انضم إلينا</span></div>
+      <div class="section-title">سجّل مهنتك<br>وصل إلى عملاء جدد</div>
+      <p>أضف ملفك المهني مجاناً وابدأ في استقبال طلبات العملاء من مدينتك وما حولها.</p>
+      <ul class="perks-list">
+        <li><span class="perk-icon">✓</span> ملف شخصي احترافي مع رقم الترخيص</li>
+        <li><span class="perk-icon">📞</span> تواصل مباشر عبر الهاتف والواتساب</li>
+        <li><span class="perk-icon">🏆</span> شارة "موثوق" بعد التحقق من الترخيص</li>
+        <li><span class="perk-icon">🌍</span> ظهور في نتائج البحث لمدينتك</li>
+        <li><span class="perk-icon">⚡</span> إضافة خلال 48 ساعة من الطلب</li>
+      </ul>
+    </div>
+
+    <div class="register-form-wrap">
+      <form id="regForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>الاسم الكامل *</label>
+            <input type="text" name="name" placeholder="د. محمد الأمين" required>
+          </div>
+          <div class="form-group">
+            <label>التخصص *</label>
+            <select name="specialty" required>
+              <option value="">اختر التخصص</option>
+              <option>طب عام</option>
+              <option>طب أسنان</option>
+              <option>طب أطفال</option>
+              <option>جراحة</option>
+              <option>محامي</option>
+              <option>موثق</option>
+              <option>مهندس معماري</option>
+              <option>مستشار مالي</option>
+              <option>خبير محاسب</option>
+              <option>مترجم</option>
+              <option>أخصائي نفسي</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>المدينة *</label>
+            <select name="city" required>
+              <option value="">اختر المدينة</option>
+              <option>الدار البيضاء</option>
+              <option>الرباط</option>
+              <option>مراكش</option>
+              <option>فاس</option>
+              <option>طنجة</option>
+              <option>أغادير</option>
+              <option>مكناس</option>
+              <option>وجدة</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف / واتساب *</label>
+            <input type="tel" name="phone" placeholder="06XXXXXXXX" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" name="email" placeholder="example@gmail.com">
+        </div>
+        <div class="form-group">
+          <label>رقم الترخيص أو العضوية المهنية</label>
+          <input type="text" name="license" placeholder="مثال: 12345 / هيئة المحامين بالرباط">
+        </div>
+        <div class="form-group">
+          <label>وصف مختصر عن خدماتك</label>
+          <textarea name="description" placeholder="اكتب وصفاً موجزاً عن خدماتك وخبرتك المهنية..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">إرسال الطلب للمراجعة ✦</button>
+        <p class="form-note">⏱ سيتم مراجعة طلبك وإضافتك خلال 48 ساعة</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo"><span class="logo-dot"></span> دليلي المغرب</div>
+      <p>دليل المهنيين الموثوقين بالمغرب — نربط المواطنين بالأطباء والمحامين والمهنيين المعتمدين في مدنهم.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#specialties">التخصصات</a></li>
+        <li><a href="#cities">المدن</a></li>
+        <li><a href="#listings">المهنيون</a></li>
+        <li><a href="#register">التسجيل</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>التخصصات</h4>
+      <ul>
+        <li><a href="#">طب عام</a></li>
+        <li><a href="#">طب أسنان</a></li>
+        <li><a href="#">محامون</a></li>
+        <li><a href="#">مهندسون</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>دليلي المغرب © 2026 — دليل خدماتي للمغاربة</span>
+    <span>صُمِّم بـ <span>✦</span> للمغرب</span>
+  </div>
+</footer>
+
+<script>
+// ===== DATA =====
+const professionals = [
+  { name: "د. أحمد الرحماني", specialty: "طب أسنان", city: "الدار البيضاء", phone: "0661-234567", address: "حي المعاريف، شارع محمد الخامس", license: "12345", whatsapp: "https://wa.me/212661234567" },
+  { name: "أ. محمد بنعيسى", specialty: "محامي", city: "الرباط", phone: "0662-987654", address: "شارع الملك فيصل", license: "هيئة المحامين بالرباط", whatsapp: "https://wa.me/212662987654" },
+  { name: "د. سلمى الحسيني", specialty: "طب أطفال", city: "مراكش", phone: "0663-112233", address: "شارع الكيفان، حي جليز", license: "34567", whatsapp: "https://wa.me/212663112233" },
+  { name: "م. يوسف العلوي", specialty: "مهندس معماري", city: "فاس", phone: "0664-445566", address: "حي سيدي إبراهيم", license: "هيئة المهندسين", whatsapp: "https://wa.me/212664445566" },
+  { name: "د. فاطمة الزهراء أمين", specialty: "طب عام", city: "طنجة", phone: "0665-778899", address: "شارع الحرية، وسط المدينة", license: "89012", whatsapp: "https://wa.me/212665778899" },
+  { name: "أ. كريم بوعلام", specialty: "موثق", city: "الدار البيضاء", phone: "0666-334455", address: "عين الشق، الدار البيضاء", license: "غرفة الموثقين", whatsapp: "https://wa.me/212666334455" },
+  { name: "د. إيمان التازي", specialty: "أخصائي نفسي", city: "الرباط", phone: "0667-556677", address: "شارع أبي رقراق، أكدال", license: "المجلس الوطني للصحة النفسية", whatsapp: "https://wa.me/212667556677" },
+  { name: "أ. عمر بنسالم", specialty: "خبير محاسب", city: "أغادير", phone: "0668-889900", address: "حي المصطفى، أغادير", license: "هيئة الخبراء المحاسبين", whatsapp: "https://wa.me/212668889900" },
+];
+
+const specialties = [
+  { icon: "🦷", name: "طب أسنان", count: "120+ مهني" },
+  { icon: "⚕️", name: "طب عام", count: "200+ مهني" },
+  { icon: "👶", name: "طب أطفال", count: "85+ مهني" },
+  { icon: "⚖️", name: "محامون", count: "150+ مهني" },
+  { icon: "📋", name: "موثقون", count: "60+ مهني" },
+  { icon: "🏗️", name: "مهندسون", count: "90+ مهني" },
+  { icon: "🧠", name: "أخصائيون نفسيون", count: "45+ مهني" },
+  { icon: "📊", name: "خبراء محاسبة", count: "75+ مهني" },
+];
+
+const cities = [
+  { name: "الدار البيضاء", flag: "🏙️", count: "180+ مهني" },
+  { name: "الرباط", flag: "🏛️", count: "120+ مهني" },
+  { name: "مراكش", flag: "🌹", count: "95+ مهني" },
+  { name: "فاس", flag: "🕌", count: "80+ مهني" },
+  { name: "طنجة", flag: "⛵", count: "70+ مهني" },
+  { name: "أغادير", flag: "🌊", count: "55+ مهني" },
+  { name: "مكناس", flag: "🏰", count: "45+ مهني" },
+  { name: "وجدة", flag: "🌄", count: "30+ مهني" },
+];
+
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+});
+
+function animateCursor() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) *.12;
+  cursorRing.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a, button, .spec-card, .city-card, .filter-chip').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.style.transform += ' scale(2)');
+  el.addEventListener('mouseleave', () => {});
+});
+
+// ===== NAVBAR SCROLL =====
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== INIT =====
+let currentFilter = 'all';
+
+function getInitials(name) {
+  const parts = name.replace(/^[أد]\.\s*/, '').trim().split(' ');
+  return parts.slice(0, 2).map(p => p[0]).join('');
+}
+
+function renderSpecialties() {
+  document.getElementById('specialtiesGrid').innerHTML = specialties.map(s => `
+    <div class="spec-card" onclick="filterBySpecialty('${s.name}')">
+      <span class="spec-icon">${s.icon}</span>
+      <div class="spec-name">${s.name}</div>
+      <div class="spec-count">${s.count}</div>
+    </div>
+  `).join('');
+}
+
+function renderCities() {
+  document.getElementById('citiesGrid').innerHTML = cities.map(c => `
+    <div class="city-card" onclick="filterByCity('${c.name}', this)">
+      <div class="city-flag">${c.flag}</div>
+      <div class="city-name">${c.name}</div>
+      <div class="city-pros">${c.count}</div>
+    </div>
+  `).join('');
+}
+
+function renderFilters(filtered) {
+  const specs = [...new Set(filtered.map(p => p.specialty))];
+  const row = document.getElementById('filtersRow');
+  row.innerHTML = `<button class="filter-chip ${currentFilter === 'all' ? 'active' : ''}" onclick="applyChip('all', this)">الكل</button>` +
+    specs.map(s => `<button class="filter-chip ${currentFilter === s ? 'active' : ''}" onclick="applyChip('${s}', this)">${s}</button>`).join('');
+}
+
+function renderListings(data) {
+  const grid = document.getElementById('listingsGrid');
+  if (!data.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><p>لا توجد نتائج. جرّب بحثاً آخر.</p></div>`;
+    return;
+  }
+  grid.innerHTML = data.map((p, i) => `
+    <div class="pro-card" style="animation-delay:${i * 0.06}s">
+      <div class="pro-card-top">
+        <div class="verified-badge"><span class="verified-dot"></span> موثّق</div>
+        <div class="pro-avatar">${getInitials(p.name)}</div>
+        <div class="pro-name">${p.name}</div>
+        <span class="pro-spec-badge">${p.specialty}</span>
+      </div>
+      <div class="pro-card-body">
+        <div class="pro-detail"><span class="pro-detail-icon">📍</span><span>${p.city} — ${p.address}</span></div>
+        <div class="pro-detail"><span class="pro-detail-icon">📞</span><span>${p.phone}</span></div>
+        <div><span class="license-tag">🏅 ${p.license}</span></div>
+      </div>
+      <div class="pro-card-footer">
+        <a class="btn-call" href="tel:${p.phone.replace(/-/g,'')}">📞 اتصال</a>
+        <a class="btn-whatsapp" href="${p.whatsapp}" target="_blank">💬 واتساب</a>
+      </div>
+    </div>
+  `).join('');
+  renderFilters(professionals);
+}
+
+function applyChip(spec, btn) {
+  currentFilter = spec;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const base = window._currentBase || professionals;
+  const filtered = spec === 'all' ? base : base.filter(p => p.specialty === spec);
+  renderListings(filtered);
+}
+
+function filterByCity(city, el) {
+  document.querySelectorAll('.city-card').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  currentFilter = 'all';
+  const filtered = city ? professionals.filter(p => p.city === city) : professionals;
+  window._currentBase = filtered;
+  document.getElementById('listingsTitle').textContent = city ? `مهنيو ${city}` : 'جميع المهنيين';
+  renderListings(filtered);
+  document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+}
+
+function filterBySpecialty(spec) {
+  currentFilter = 'all';
+  window._currentBase = professionals.filter(p => p.specialty === spec);
+  document.getElementById('listingsTitle').textContent = `تخصص: ${spec}`;
+  renderListings(window._currentBase);
+  document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+}
+
+function performSearch() {
+  const term = document.getElementById('searchInput').value.trim().toLowerCase();
+  const city = document.getElementById('cityFilter').value;
+  currentFilter = 'all';
+  let results = professionals;
+  if (term) results = results.filter(p => p.name.includes(term) || p.specialty.includes(term) || p.city.includes(term));
+  if (city) results = results.filter(p => p.city === city);
+  window._currentBase = results;
+  document.getElementById('listingsTitle').textContent = term ? `نتائج البحث: "${term}"` : 'نتائج البحث';
+  renderListings(results);
+  document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') performSearch(); });
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  showToast('✦ تم إرسال طلبك بنجاح! سنتواصل معك خلال 48 ساعة.');
+  e.target.reset();
+}
+
+// ===== INTERSECTION OBSERVER (fade in on scroll) =====
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.style.opacity = '1'; });
+}, { threshold: 0.1 });
+
+// ===== BOOT =====
+window.onload = () => {
+  renderSpecialties();
+  renderCities();
+  renderListings(professionals);
+  window._currentBase = professionals;
+};
+</script>
+</body>
+</html>
